@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>مدرسة انطلاقة العلم</title>
+<style>
+body {
+    font-family: Arial;
+    background: #f0f8ff;
+    text-align: center;
+}
+.container {
+    margin-top: 100px;
+}
+button {
+    padding: 15px;
+    margin: 10px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    background: #4CAF50;
+    color: white;
+}
+.login-box {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🌟 منصة انطلاقة العلم</h1>
+
+    <button onclick="showLogin('student')">دخول الطالب</button>
+    <button onclick="showLogin('teacher')">دخول المعلم</button>
+
+    <div id="login" class="login-box">
+        <h2 id="role"></h2>
+        <input type="text" placeholder="اسم المستخدم"><br><br>
+        <input type="password" placeholder="كلمة المرور"><br><br>
+        <button onclick="login()">دخول</button>
+    </div>
+
+    <div id="dashboard" class="login-box">
+        <h2>لوحة التحكم</h2>
+        <p>مرحبًا بك في منصة انطلاقة العلم 🎉</p>
+    </div>
+</div>
+
+<script>
+function showLogin(type){
+    document.getElementById("login").style.display = "block";
+    document.getElementById("role").innerText = 
+        type === "student" ? "دخول الطالب" : "دخول المعلم";
+}
+
+function login(){
+    document.getElementById("login").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+}
+</script>
+
+</body>
+</html>
